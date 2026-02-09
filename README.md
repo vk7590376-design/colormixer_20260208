@@ -1,15 +1,18 @@
 # ColorMixer
 
-A web app that lets you mix red, green, and blue sliders to create custom colors.
+An interactive webpage that lets users mix RGB colors and see the result in real time.
 
 ## Features
-- Adjust RGB values using sliders
-- Display the resulting color live
-- Show the hex code of the mixed color
+- Three sliders to adjust red, green, and blue components
+- Display the resulting color dynamically
+- Show the hexadecimal color code for the mix
+
+## Use Case
+Web designers or hobbyists experimenting with color combinations visually.
 
 ## Usage
 ```bash
 python main.py
 ```
 
-Generated on 2026-02-08 20:37:53
+Generated on 2026-02-08 20:46:41

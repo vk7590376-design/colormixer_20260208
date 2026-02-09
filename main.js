@@ -2,146 +2,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ColorMixer</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 400px;
-      margin: 40px auto;
-      padding: 0 20px;
-      text-align: center;
-      background: #f0f0f0;
-    }
-    h1 {
-      margin-bottom: 20px;
-    }
-    .slider-container {
-      margin: 20px 0;
-      text-align: left;
-    }
-    label {
-      display: block;
-      margin-bottom: 5px;
-      font-weight: bold;
-      color: #333;
-    }
-    input[type="range"] {
-      width: 100%;
-      margin: 0;
-    }
-    .color-display {
-      margin: 30px auto;
-      width: 150px;
-      height: 150px;
-      border-radius: 8px;
-      border: 2px solid #ccc;
-      box-shadow: 0 0 8px rgba(0,0,0,0.1);
-    }
-    .hex-code {
-      margin-top: 15px;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 1.2em;
-      color: #222;
-      background: #eaeaea;
-      padding: 8px 12px;
-      display: inline-block;
-      border-radius: 4px;
-      user-select: all;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-    .hex-code:hover {
-      background: #d0d0d0;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ColorMixer</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 400px;
+    margin: 2rem auto;
+    text-align: center;
+  }
+  .slider-container {
+    margin: 1rem 0;
+  }
+  label {
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  input[type="range"] {
+    width: 100%;
+  }
+  #colorDisplay {
+    margin-top: 2rem;
+    height: 100px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+  #hexCode {
+    margin-top: 1rem;
+    font-weight: bold;
+    font-family: monospace;
+    font-size: 1.2rem;
+  }
+</style>
 </head>
 <body>
-  <h1>ColorMixer</h1>
-  <div class="slider-container">
-    <label for="redRange">Red: <span id="redValue">128</span></label>
-    <input type="range" id="redRange" min="0" max="255" value="128" />
-  </div>
-  <div class="slider-container">
-    <label for="greenRange">Green: <span id="greenValue">128</span></label>
-    <input type="range" id="greenRange" min="0" max="255" value="128" />
-  </div>
-  <div class="slider-container">
-    <label for="blueRange">Blue: <span id="blueValue">128</span></label>
-    <input type="range" id="blueRange" min="0" max="255" value="128" />
-  </div>
-  <div class="color-display" id="colorDisplay"></div>
-  <div class="hex-code" id="hexCode" title="Click to copy hex code">#808080</div>
 
-  <script>
-    // Entry point function
-    function main() {
-      // Get elements
-      const redSlider = document.getElementById('redRange');
-      const greenSlider = document.getElementById('greenRange');
-      const blueSlider = document.getElementById('blueRange');
+<h1>ColorMixer</h1>
 
-      const redValueLabel = document.getElementById('redValue');
-      const greenValueLabel = document.getElementById('greenValue');
-      const blueValueLabel = document.getElementById('blueValue');
+<div class="slider-container">
+  <label for="redRange">Red: <span id="redVal">128</span></label>
+  <input type="range" id="redRange" min="0" max="255" value="128" />
+</div>
 
-      const colorDisplay = document.getElementById('colorDisplay');
-      const hexCodeDisplay = document.getElementById('hexCode');
+<div class="slider-container">
+  <label for="greenRange">Green: <span id="greenVal">128</span></label>
+  <input type="range" id="greenRange" min="0" max="255" value="128" />
+</div>
 
-      // Convert RGB to hex string
-      function rgbToHex(r, g, b) {
-        return '#' + [r, g, b].map(x => {
-          const hex = x.toString(16);
-          return hex.length === 1 ? '0' + hex : hex;
-        }).join('');
-      }
+<div class="slider-container">
+  <label for="blueRange">Blue: <span id="blueVal">128</span></label>
+  <input type="range" id="blueRange" min="0" max="255" value="128" />
+</div>
 
-      // Update UI function
-      function updateColor() {
-        const r = Number(redSlider.value);
-        const g = Number(greenSlider.value);
-        const b = Number(blueSlider.value);
+<div id="colorDisplay"></div>
+<div id="hexCode"></div>
 
-        // Update numeric labels next to sliders
-        redValueLabel.textContent = r;
-        greenValueLabel.textContent = g;
-        blueValueLabel.textContent = b;
+<script>
+// Main entry point
+function main() {
+  // Get references to DOM elements
+  const redSlider = document.getElementById('redRange');
+  const greenSlider = document.getElementById('greenRange');
+  const blueSlider = document.getElementById('blueRange');
 
-        // Compute hex color
-        const hex = rgbToHex(r, g, b);
+  const redVal = document.getElementById('redVal');
+  const greenVal = document.getElementById('greenVal');
+  const blueVal = document.getElementById('blueVal');
 
-        // Update color display background
-        colorDisplay.style.backgroundColor = hex;
+  const colorDisplay = document.getElementById('colorDisplay');
+  const hexCode = document.getElementById('hexCode');
 
-        // Update hex code text
-        hexCodeDisplay.textContent = hex;
-      }
+  // Update color display and hex code
+  function updateColor() {
+    const r = parseInt(redSlider.value);
+    const g = parseInt(greenSlider.value);
+    const b = parseInt(blueSlider.value);
 
-      // Copy hex code to clipboard on click
-      hexCodeDisplay.addEventListener('click', () => {
-        const text = hexCodeDisplay.textContent;
-        navigator.clipboard.writeText(text).then(() => {
-          hexCodeDisplay.textContent = 'Copied!';
-          setTimeout(updateColor, 1000);
-        }).catch(() => {
-          // fallback alert if clipboard API is blocked
-          alert('Press Ctrl+C to copy: ' + text);
-        });
-      });
+    // Update sliders' numeric display
+    redVal.textContent = r;
+    greenVal.textContent = g;
+    blueVal.textContent = b;
 
-      // Add event listeners to sliders
-      [redSlider, greenSlider, blueSlider].forEach(slider => {
-        slider.addEventListener('input', updateColor);
-      });
+    // Convert RGB to hex string
+    const hex = rgbToHex(r, g, b);
 
-      // Initial update
-      updateColor();
-    }
+    // Update color box background and hex text
+    colorDisplay.style.backgroundColor = `rgb(${r},${g},${b})`;
+    hexCode.textContent = hex;
+  }
 
-    // Run main after DOM content loaded
-    window.addEventListener('DOMContentLoaded', main);
-  </script>
+  // Converts RGB components to hex string, e.g. #AABBCC
+  function rgbToHex(r, g, b) {
+    const toHex = c => c.toString(16).padStart(2, '0');
+    return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+  }
+
+  // Attach event listeners to sliders
+  redSlider.addEventListener('input', updateColor);
+  greenSlider.addEventListener('input', updateColor);
+  blueSlider.addEventListener('input', updateColor);
+
+  // Initial update
+  updateColor();
+}
+
+// Run main after DOM is loaded
+window.addEventListener('DOMContentLoaded', main);
+</script>
+
 </body>
 </html>
 ```
